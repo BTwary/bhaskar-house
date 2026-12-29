@@ -63,7 +63,8 @@ const IMG={"lantern": ["img/0-0.webp"], "northloop": ["img/1-0.webp", "img/1-1.w
 const S=8, V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#39406a');scene.fog=new THREE.Fog('#39406a',25,60);
 const cam=new THREE.PerspectiveCamera(65,1,.1,100);
-let ren;try{ren=new THREE.WebGLRenderer({antialias:true})}catch(e){load.remove();cap.textContent='This tour needs 3D graphics (WebGL), which this browser has turned off.'}
+const isShot=/[?#&]shot(=1)?(&|$)/.test(location.search+location.hash);
+let ren;try{ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:isShot})}catch(e){load.remove();cap.textContent='This tour needs 3D graphics (WebGL), which this browser has turned off.'}
 ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(ren.domElement);
 scene.add(new THREE.HemisphereLight('#aab4e0','#4a3424',.6));
 const mats={},M=c=>mats[c]||(mats[c]=new THREE.MeshStandardMaterial({color:c,roughness:.8}));
@@ -405,6 +406,30 @@ btn.onclick=async()=>{
   r.ondataavailable=e=>chunks.push(e.data);
   r.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:outType}));a.download='house-dribbble-shot.'+(outType.includes('mp4')?'mp4':'webm');a.click();btn.hidden=false};
   btn.hidden=true;t0=performance.now();r.start();rec=r;startLoop();tone(659,.7);tone(523,1.05);
+};
+}else if(isShot){
+const W=1280,H=769;
+const st=document.createElement('style');
+st.textContent='html,body{overflow:hidden;cursor:none;background:#000}#track,#cap,#plan,#next,#fl,#panel,#note2,#grid,.tl,#load{display:none!important}canvas{position:fixed;left:50%;top:calc(50% - 26px);translate:-50% -50%;width:1280px;height:769px;max-width:100vw;max-height:calc(100vh - 64px);object-fit:contain;cursor:none!important}#shot-dl{position:fixed;left:50%;bottom:10px;translate:-50%;z-index:30;min-height:auto;padding:.4rem .85rem;font-size:.8rem;cursor:pointer}';
+document.head.append(st);
+['wheel','touchstart','touchmove','keydown','pointerdown','pointermove','pointerup'].forEach(n=>addEventListener(n,e=>{if(e.target.id!=='shot-dl'){e.stopImmediatePropagation();e.preventDefault()}},{capture:true,passive:false}));
+removeEventListener('resize',frameHouse);removeEventListener('resize',size);
+ren.setAnimationLoop(null);
+ren.setPixelRatio(1);ren.setSize(W,H,false);
+cam.aspect=W/H;cam.fov=58;cam.updateProjectionMatrix();
+const p=V(-1.4,2.35,13.8),q=V(-0.7,2.15,4);
+cam.position.copy(p);cam.rotation.set(pitch(p,q),yaw(p,q),0,'YXZ');
+front.rotation.y=0;fire.intensity=1;led.visible=true;
+cam.updateMatrixWorld();
+drone.position.copy(V(2.0,.8,-2.8).applyQuaternion(cam.quaternion).add(cam.position));
+drone.lookAt(V(0,1.8,4));
+const renderShot=()=>{ren.render(scene,cam)};
+renderShot();
+setTimeout(renderShot,500);
+const dl=document.createElement('button');dl.id='shot-dl';dl.textContent='Download PNG';document.body.append(dl);
+dl.onclick=()=>{
+  renderShot();
+  ren.domElement.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='house-fiverr-1280x769.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png');
 };
 }
 </script>
