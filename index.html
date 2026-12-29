@@ -410,28 +410,44 @@ btn.onclick=async()=>{
 }else if(isShot){
 const W=1280,H=769;
 const st=document.createElement('style');
-st.textContent='html,body{overflow:hidden;cursor:none;background:#000}#track,#cap,#plan,#next,#fl,#panel,#note2,#grid,.tl,#load{display:none!important}canvas{position:fixed;left:50%;top:calc(50% - 26px);translate:-50% -50%;width:1280px;height:769px;max-width:100vw;max-height:calc(100vh - 64px);object-fit:contain;cursor:none!important}#shot-dl{position:fixed;left:50%;bottom:10px;translate:-50%;z-index:30;min-height:auto;padding:.4rem .85rem;font-size:.8rem;cursor:pointer}';
+st.textContent='html,body{overflow:hidden;cursor:none;background:#000}#track,#cap,#plan,#next,#fl,#panel,#note2,#grid,.tl,#load,canvas:not(#shot-out){display:none!important}#shot-out{position:fixed;left:50%;top:calc(50% - 26px);translate:-50% -50%;width:1280px;height:769px;max-width:100vw;max-height:calc(100vh - 64px);object-fit:contain;cursor:none!important}#shot-dl{position:fixed;left:50%;bottom:10px;translate:-50%;z-index:30;min-height:auto;padding:.4rem .85rem;font-size:.8rem;cursor:pointer}';
 document.head.append(st);
 ['wheel','touchstart','touchmove','keydown','pointerdown','pointermove','pointerup'].forEach(n=>addEventListener(n,e=>{if(e.target.id!=='shot-dl'){e.stopImmediatePropagation();e.preventDefault()}},{capture:true,passive:false}));
 removeEventListener('resize',frameHouse);removeEventListener('resize',size);
 ren.setAnimationLoop(null);
 ren.setPixelRatio(1);ren.setSize(W,H,false);
-ren.toneMappingExposure=1.25;
-scene.background=new THREE.Color('#27386b');scene.fog.color.set('#27386b');
-scene.children.find(o=>o.isHemisphereLight).intensity=.95;
-scene.children.filter(o=>o.isPointLight).forEach(l=>l.intensity*=1.4);
-cam.aspect=W/H;cam.fov=52;cam.updateProjectionMatrix();
-const p=V(6.2,2.35,11.2),q=V(-0.6,2.15,2.8);
+ren.toneMappingExposure=1.05;
+scene.children.find(o=>o.isHemisphereLight).intensity=.55;
+scene.children.filter(o=>o.isPointLight).forEach(l=>l.intensity*=1.3);
+lamp(-9.5,2.5,-10.2,1.1);
+cam.aspect=W/H;cam.fov=58;cam.updateProjectionMatrix();
+const p=V(-6.3,2.25,-6.8),q=V(-7.3,2.3,-11.6);
 cam.position.copy(p);cam.rotation.set(pitch(p,q),yaw(p,q),0,'YXZ');
-front.rotation.y=0;fire.intensity=1;drone.visible=false;
+books[2].position.z=-11.6+.24;
+fire.intensity=1;drone.visible=false;
 cam.updateMatrixWorld();
-const renderShot=()=>{ren.render(scene,cam)};
-renderShot();
-setTimeout(renderShot,500);
-const dl=document.createElement('button');dl.id='shot-dl';dl.textContent='Download PNG';document.body.append(dl);
-dl.onclick=()=>{
+const out=document.createElement('canvas');out.id='shot-out';out.width=W;out.height=H;const g=out.getContext('2d');
+const pic=new Image();pic.src=IMG.ironclad[0];
+function wrap(text,x,y,max,lh){let l='';text.split(' ').forEach(s=>{if(g.measureText(l+s).width>max){g.fillText(l,x,y);y+=lh;l=''}l+=s+' '});g.fillText(l,x,y);return y+lh}
+const renderShot=()=>{
+  ren.render(scene,cam);
+  g.drawImage(ren.domElement,0,0);
+  if(!pic.width)return;
+  const x=670,w=560,pad=22,iw=w-pad*2,ih=iw*pic.height/pic.width,h=ih+205,y=(H-h)/2;
+  g.fillStyle='rgba(0,0,0,.28)';g.fillRect(x+6,y+10,w,h);
+  g.fillStyle='#ddd5c5';g.fillRect(x,y,w,h);g.drawImage(pic,x+pad,y+pad,iw,ih);
+  g.fillStyle='#1a1f33';g.font='38px Marcellus,Georgia';g.fillText(names[2],x+pad,y+ih+pad+48);
+  g.font='20px "Work Sans",sans-serif';const n=wrap(proj[2][1],x+pad,y+ih+pad+84,iw,28);
+  g.font='500 18px "Work Sans",sans-serif';g.fillStyle='#7a4a34';g.fillText(proj[2][2].find(l=>l[0]==='Live site')[1].replace('https://',''),x+pad,n+12);
+};
+const dl=document.createElement('button');dl.id='shot-dl';dl.textContent='Download PNG';document.body.append(out,dl);
+Promise.all([document.fonts.ready,new Promise(r=>{if(pic.complete)r();else pic.onload=pic.onerror=r})]).then(renderShot);
+setTimeout(renderShot,400);
+dl.onclick=async()=>{
+  await document.fonts.ready;
+  if(!pic.complete)await new Promise(r=>{pic.onload=pic.onerror=r});
   renderShot();
-  ren.domElement.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='house-fiverr-1280x769.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png');
+  out.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='house-fiverr-1280x769.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png');
 };
 }
 </script>
