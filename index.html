@@ -4195,7 +4195,7 @@ button,#cap a{min-height:44px}#cap a{display:inline-block;line-height:44px;margi
 window.createImageBitmap=undefined;const MODELS={"michelle": "models/michelle.glb", "soldier": "models/soldier.glb", "ferrari": "models/ferrari.glb"};
 </script>
 <script>
-const IMG={"lantern": ["img/0-0.webp"], "northloop": ["img/1-0.webp", "img/1-1.webp", "img/1-2.webp", "img/1-3.webp", "img/1-4.webp"], "atelier": ["img/2-0.webp", "img/2-1.webp", "img/2-2.webp", "img/2-3.webp"], "ironclad": ["img/3-0.webp", "img/3-1.webp", "img/3-2.webp", "img/3-3.webp", "img/3-4.webp", "img/3-5.webp"], "trothix-social": ["img/4-0.webp", "img/4-1.webp", "img/4-2.webp"], "ecogenesis": ["img/5-0.webp", "img/5-1.webp", "img/5-2.webp", "img/5-3.webp"], "trothix-legal": ["img/6-0.webp", "img/6-1.webp", "img/6-2.webp", "img/6-3.webp", "img/6-4.webp"], "INTE'sted": ["img/7-0.webp", "img/7-1.webp", "img/7-2.webp", "img/7-3.webp", "img/7-4.webp"]};
+const IMG={"lantern": ["img/0-0.webp"], "northloop": ["img/1-0.webp", "img/1-1.webp", "img/1-2.webp", "img/1-3.webp", "img/1-4.webp"], "atelier": ["img/2-0.webp", "img/2-1.webp", "img/2-2.webp", "img/2-3.webp"], "ironclad": ["img/3-0.webp", "img/3-1.webp", "img/3-2.webp", "img/3-3.webp", "img/3-4.webp", "img/3-5.webp"], "trothix-social": ["img/4-0.webp", "img/4-1.webp", "img/4-2.webp"], "ecogenesis": ["img/5-0.webp", "img/5-1.webp", "img/5-2.webp", "img/5-3.webp"], "trothix-legal": ["img/6-0.webp", "img/6-1.webp", "img/6-2.webp", "img/6-3.webp", "img/6-4.webp"], "INTE'sted": ["img/7-0.webp", "img/7-1.webp", "img/7-2.webp", "img/7-3.webp", "img/7-4.webp"], "forge": ["img/8-0.webp", "img/8-1.webp", "img/8-2.webp", "img/8-3.webp", "img/8-4.webp"]};
 </script>
 <script>
 const S=8, V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -4257,9 +4257,9 @@ const tools=['Framer','React','GSAP','Tailwind'];
 const samples=['#efe8da','#4d7fa6','#6e8a52','#c4603f'].map((c,i)=>{const s=box(.5,.45,.5,c,6.8+i*.8,1.35,-8,'s'+i);return s});
 sign('My ingredients',4,8,3,-11.88);
 // library
-const names=['Northloop','ATELIER NOIR','IRONCLAD','Trothix Social','ECOGENESIS','Trothix Legal',"INTE'sted",'Lantern Hill Kids'];
+const names=['Northloop','ATELIER NOIR','IRONCLAD','Trothix Social','ECOGENESIS','Trothix Legal',"INTE'sted",'Lantern Hill Kids','FORGE 750'];
 [.9,1.7,3.2].forEach(y=>box(6,.1,.6,'#3a2a1e',-8,y,-11.65));
-const books=names.map((n,i)=>{const c=document.createElement('canvas');c.width=128;c.height=384;const g=c.getContext('2d');g.fillStyle=['#46602f','#7a4a34','#b5603f','#2b3154','#1f5a48','#7b2d2d','#44423d','#17283c'][i];g.fillRect(0,0,128,384);g.translate(64,192);g.rotate(-Math.PI/2);g.fillStyle='#fff';g.font='44px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText(n,0,0,360);const side=M('#c6a15b'),face=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)});const b=new THREE.Mesh(new THREE.BoxGeometry(.5,1.4,.4),[side,side,side,side,face,side]);b.position.set(-10.1+i*.6,2.45,-11.6);b.userData.pick='p'+i;picks.push(b);scene.add(b);return b});
+const books=names.map((n,i)=>{const c=document.createElement('canvas');c.width=128;c.height=384;const g=c.getContext('2d');g.fillStyle=['#46602f','#7a4a34','#b5603f','#2b3154','#1f5a48','#7b2d2d','#44423d','#17283c','#1e2329'][i];g.fillRect(0,0,128,384);g.translate(64,192);g.rotate(-Math.PI/2);g.fillStyle='#fff';g.font='44px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText(n,0,0,360);const side=M('#c6a15b'),face=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)});const bot=i===8;const b=new THREE.Mesh(new THREE.BoxGeometry(.5,bot?.64:1.4,.4),[side,side,side,side,face,side]);b.position.set(bot?-8:-10.1+i*.6,bot?1.27:2.45,-11.6);b.userData.pick='p'+i;picks.push(b);scene.add(b);return b});
 sign('Selected work',4,-8,3.7,-11.88);
 // studio
 box(3,.12,1.6,'#8a6240',0,1,-9.5);box(2.4,.02,1.2,'#2f4f8a',0,1.08,-9.5);box(.15,1,1.2,'#444',-1.2,.5,-9.5);box(.15,1,1.2,'#444',1.2,.5,-9.5);
@@ -4332,7 +4332,8 @@ const proj=[
 ['ecogenesis','Environmental data platform with carbon-footprint calculations and dashboards.',[['Open platform','https://btwary.github.io/ecogenesis/'],['Source code','https://github.com/BTwary/ecogenesis']]],
 ['trothix-legal','Plain-language contract understanding application.',[['Open app','https://trothix-btwarys-projects.vercel.app/']]],
 ["INTE'sted",'Studio website for branding, design and development.',[['Live site','https://intested.trothix.workers.dev/']]],
-['lantern','Children’s publishing website for the Mira & Theo mystery books.',[['Live site','https://lantern-hill-kids.trothix.workers.dev/']]]];
+['lantern','Children’s publishing website for the Mira & Theo mystery books.',[['Live site','https://lantern-hill-kids.trothix.workers.dev/']]],
+['forge','Interactive steel bottle product concept — six physical attacks accumulate permanent damage before unlocking the product.',[['Live site','https://taptobreak.pages.dev/'],['Source code','https://github.com/BTwary/taptobreak']]]];
 let openIdx=-1;
 function open(html){openIdx=-1;panel.innerHTML='<button data-close>Close</button>'+html;panel.hidden=false;panel.scrollTop=0}
 function project(i){const [d,text,links]=proj[i];open(`<h2>${names[i]}</h2><p>${text}</p>`+links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')+IMG[d].map((s,j)=>`<img src="${s}" alt="${names[i]} screenshot ${j+1}">`).join(''));openIdx=i}
