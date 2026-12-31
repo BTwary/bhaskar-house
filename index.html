@@ -4394,7 +4394,7 @@ ren.setAnimationLoop(ms=>{
     drone.quaternion.slerp(parkedQuat,Math.min(1,landDrop*1.4));
   }else{
     const ahead=V(Math.min(.8,.42*cam.aspect),cam.aspect<.8?.62:.36,-1.6).applyQuaternion(cam.quaternion).add(cam.position);
-    if(t<.5){const u=sm(t/.5);drone.position.lerpVectors(V(-6,2.2,31.2),ahead,u);drone.position.y+=still?0:Math.sin(ms/400)*.03;drone.lookAt(u<.5?V(-6,1.9,35):stops[n][2])}
+    if(t<.5){const u=sm(t/.5);drone.position.lerpVectors(V(18,2.2,31.2),ahead,u);drone.position.y+=still?0:Math.sin(ms/400)*.03;drone.lookAt(u<.5?V(18,1.9,35):stops[n][2])}
     else{drone.position.copy(ahead);drone.position.y+=still?0:Math.sin(ms/400)*.03;drone.lookAt(stops[n][2])}
   }
   rotorSpeed+=((dronePower?(droneLanded?.2:1):0)-rotorSpeed)*.18;
@@ -4690,7 +4690,7 @@ function enterJan2027(){
   if(janDoor)janDoor.rotation.y=-1.5;
   readingInst=false;droneLanded=false;dronePower=true;parked=false;
   free=true;held.clear();keys.hidden=false;fb.hidden=false;fb.textContent='Exit flight';
-  fp.set(-6,1.75,35.3);yawD=0;fa=Math.max(fa,.05);
+  fp.set(18,1.75,35.3);yawD=0;fa=Math.max(fa,.05);
   if(!lifeOn){lifeOn=true;startLife().catch(e=>console.warn(e))}
   knock(659,.45,'sine',.14);
   open(`<h2>Jan 2027 - Tracking in Public</h2>
@@ -4708,7 +4708,7 @@ function enterJan2027(){
 }
 function exitJan2027(){
   lockTip.hidden=true;panel.hidden=true;
-  fp.set(-6,2.2,29.5);yawD=Math.PI;
+  fp.set(18,2.2,29.5);yawD=Math.PI;
   knock(440,.12,'sine',.1);
 }
 function house(x,z,ry,k,label,pick,unlocked){
@@ -4781,22 +4781,22 @@ function house(x,z,ry,k,label,pick,unlocked){
 }
 // 16 houses: 12 months clockwise from front entrance (Jan..Dec) + 4 corners (Q1..Q4)
 const houses27=[
-  [-6,35,Math.PI,'Jan 2027',true],
-  [-33,14,Math.PI/2,'Feb 2027',false],
-  [-33,-2,Math.PI/2,'Mar 2027',false],
-  [-33,-18,Math.PI/2,'Apr 2027',false],
-  [-33,-32,Math.PI/2,'Q1 2027',false],
-  [-18,-47,0,'May 2027',false],
-  [-6,-47,0,'Jun 2027',false],
-  [6,-47,0,'Jul 2027',false],
-  [18,-47,0,'Aug 2027',false],
-  [33,-32,-Math.PI/2,'Q2 2027',false],
-  [33,-18,-Math.PI/2,'Sep 2027',false],
-  [33,-2,-Math.PI/2,'Oct 2027',false],
-  [33,14,-Math.PI/2,'Nov 2027',false],
-  [18,35,Math.PI,'Q3 2027',false],
-  [6,35,Math.PI,'Dec 2027',false],
-  [-18,35,Math.PI,'Q4 2027',false]
+  [18,35,Math.PI,'Jan 2027',true],
+  [6,35,Math.PI,'Feb 2027',false],
+  [-6,35,Math.PI,'Mar 2027',false],
+  [-18,35,Math.PI,'Q1 2027',false],
+  [-33,14,Math.PI/2,'Apr 2027',false],
+  [-33,-2,Math.PI/2,'May 2027',false],
+  [-33,-18,Math.PI/2,'Jun 2027',false],
+  [-33,-32,Math.PI/2,'Q2 2027',false],
+  [-18,-47,0,'Jul 2027',false],
+  [-6,-47,0,'Aug 2027',false],
+  [6,-47,0,'Sep 2027',false],
+  [18,-47,0,'Q3 2027',false],
+  [33,-32,-Math.PI/2,'Oct 2027',false],
+  [33,-18,-Math.PI/2,'Nov 2027',false],
+  [33,-2,-Math.PI/2,'Dec 2027',false],
+  [33,14,-Math.PI/2,'Q4 2027',false]
 ].map(([x,z,ry,label,unlocked],i)=>{
   house(x,z,ry,i,label,unlocked?'j0':'l'+i,unlocked);
   const b=document.createElement('button');b.dataset.l=label;b.setAttribute('aria-label',label);
@@ -4923,9 +4923,9 @@ function freeStep(ms){
  const nearFront=fp.distanceTo(V(0,1.6,4))<3.4,nearLast=fp.distanceTo(V(4,1.6,-16))<3.4;
  front.rotation.y+=((nearFront?1.6:0)-front.rotation.y)*.1;
  last.rotation.y+=((nearLast?Math.PI/2+1.6:Math.PI/2)-last.rotation.y)*.1;
- if(janDoor){const nj=fp.distanceTo(V(-6,2,32))<5.2;janDoor.rotation.y+=((nj?-1.5:0)-janDoor.rotation.y)*.1}
+ if(janDoor){const nj=fp.distanceTo(V(18,2,32))<5.2;janDoor.rotation.y+=((nj?-1.5:0)-janDoor.rotation.y)*.1}
  weekDrawers.forEach(d=>d.g.position.x+=((d.open?2.21:2.71)-d.g.position.x)*.12);
- const inJan=Math.abs(fp.x+6)<3.4&&Math.abs(fp.z-35)<2.9&&fp.y<3.6;
+ const inJan=Math.abs(fp.x-18)<3.4&&Math.abs(fp.z-35)<2.9&&fp.y<3.6;
  let near27=null;if(fp.y<3.5)for(const h of houses27){if(Math.hypot(fp.x-h.dx,fp.z-h.dz)<2.6){near27=h;break}}
  if(near27&&panel.hidden){
    const msg=near27.unlocked?(inJan?'Jan 2027 — Inside <button data-exitjan>Exit Jan 2027</button>':'Jan 2027 — In Progress <button data-jan>Enter Jan 2027</button>'):`Locked. Unlocks in ${near27.label}.`;
