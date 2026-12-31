@@ -4355,6 +4355,7 @@ document.addEventListener('click',e=>{const d=e.target.dataset;if(!d)return;
   if(d.go)go(+d.go);if(d.p)project(+d.p);if(d.s)material(+d.s);
   if('close' in d||'backcity' in d)panel.hidden=true;
   if('jan' in d)enterJan2027();
+  if('exitjan' in d)exitJan2027();
   if('contact27' in d){panel.hidden=true;setFree(false);go(8)}
   if('form' in d)open('<h2>Tell me about your project</h2><textarea id="msg" rows="4" aria-label="Your project" placeholder="What do you need, and by when?"></textarea><p id="note" role="status">Copy your message, then send it to me on Contra.</p><button data-send>Copy message</button> <a href="'+C+'" target="_blank" rel="noopener">Open Contra</a>');
   if('send' in d){msg.select();const no=()=>note.textContent='Your message is selected. Copy it, then open Contra.';navigator.clipboard?navigator.clipboard.writeText(msg.value).then(()=>note.textContent='Copied. Now open Contra and paste it.',no):no()}
@@ -4704,6 +4705,11 @@ function enterJan2027(){
 <p>Coming soon</p>
 <p style="margin-top:1rem"><button data-contact27>Author or coach launching in 2027? Work with me</button> <button data-backcity>Back to city view</button></p>`);
 }
+function exitJan2027(){
+  lockTip.hidden=true;panel.hidden=true;
+  fp.set(-6,2.2,29.5);yawD=Math.PI;
+  knock(440,.12,'sine',.1);
+}
 function house(x,z,ry,k,label,pick,unlocked){
  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
  const rot=Math.abs(Math.sin(ry))>.5;
@@ -4920,7 +4926,9 @@ function freeStep(ms){
  weekDrawers.forEach(d=>d.g.position.x+=((d.open?2.21:2.71)-d.g.position.x)*.12);
  let near27=null;for(const h of houses27){if(Math.hypot(fp.x-h.x,fp.z-h.z)<7.2){near27=h;break}}
  if(near27&&panel.hidden){
-   lockTip.innerHTML=near27.unlocked?'Jan 2027 — In Progress <button data-jan>Enter Jan 2027</button>':`Locked. Unlocks in ${near27.label}.`;
+   const inJan=near27.unlocked&&Math.abs(fp.x+6)<3.4&&Math.abs(fp.z-35)<2.9&&fp.y<3.6;
+   const msg=near27.unlocked?(inJan?'Jan 2027 — Inside <button data-exitjan>Exit Jan 2027</button>':'Jan 2027 — In Progress <button data-jan>Enter Jan 2027</button>'):`Locked. Unlocks in ${near27.label}.`;
+   if(lockTip.dataset.msg!==msg){lockTip.dataset.msg=msg;lockTip.innerHTML=msg}
    lockTip.hidden=false;
  }
  const canFly=!parked&&dronePower&&!droneLanded;
